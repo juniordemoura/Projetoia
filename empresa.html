@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Processo Seletivo com IA | Tech-ZL · ADS 2026</title>
+    <link rel="stylesheet" href="empresa.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+
+    <!-- ========== NAVBAR ========== -->
+    <header class="navbar">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">
+          TECH-ZL <span>Processo Seletivo com IA</span>
+        </a>
+        <nav class="navbar__links">
+          <a href="index.html">← Para Candidatos</a>
+          <a href="#passo-1">Vagas</a>
+          <a href="#passo-2">Requisitos</a>
+          <a href="#passo-3">Processo Seletivo</a>
+          <a href="https://gemini.google.com/gems/create" target="_blank" class="btn btn--outline btn--sm">💎 Criar Agente Gems</a>
+        </nav>
+        <button class="navbar__hamburger" id="hamburger" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="navbar__mobile" id="mobile-menu">
+        <a href="index.html" onclick="fecharMenu()">← Para Candidatos</a>
+        <a href="#passo-1" onclick="fecharMenu()">Vagas</a>
+        <a href="#passo-2" onclick="fecharMenu()">Requisitos</a>
+        <a href="#passo-3" onclick="fecharMenu()">Processo Seletivo</a>
+        <a href="https://gemini.google.com/gems/create" target="_blank" onclick="fecharMenu()" class="btn btn--outline btn--sm">💎 Criar Agente Gems</a>
+      </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero-empresa">
+      <div class="hero-empresa__conteudo">
+        <span class="hero-empresa__badge">Para Empresas · ADS 2026</span>
+        <h1 class="hero-empresa__titulo">
+          Processo Seletivo<br>
+          <span class="hero-empresa__destaque">com Gemini Gems · Gratuito</span>
+        </h1>
+        <p class="hero-empresa__sub">
+          Cadastre suas vagas, gere os requisitos técnicos e envie ao seu Agente Gems no Gemini —
+          o agente conduzirá a triagem dos currículos diretamente no chat, sem custo de API.
+        </p>
+        <div class="hero-empresa__passos">
+          <div class="passo-mini">
+            <span class="passo-mini__num">1</span>
+            <span>Cadastre as vagas</span>
+          </div>
+          <div class="passo-mini__seta">→</div>
+          <div class="passo-mini">
+            <span class="passo-mini__num">2</span>
+            <span>Gere os requisitos</span>
+          </div>
+          <div class="passo-mini__seta">→</div>
+          <div class="passo-mini">
+            <span class="passo-mini__num">3</span>
+            <span>Gems faz a triagem</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MAIN ========== -->
+    <main class="main-empresa">
+
+      <!-- ======== PASSO 1: VAGAS ======== -->
+      <section class="step-card" id="passo-1">
+        <div class="step-card__header">
+          <div class="step-num">1</div>
+          <div>
+            <h2 class="step-card__titulo">Cadastre a Empresa e as Vagas</h2>
+            <p class="step-card__desc">Preencha os dados da empresa e adicione quantas vagas precisar.</p>
+          </div>
+        </div>
+
+        <!-- Dados da empresa -->
+        <div class="empresa-dados">
+          <div class="campo-linha">
+            <div class="campo">
+              <label for="nome-empresa">Nome da empresa <span class="obrig">*</span></label>
+              <input type="text" id="nome-empresa" placeholder="Ex: Empresa Inovadora S.A." />
+            </div>
+            <div class="campo">
+              <label for="setor-empresa">Setor / Área de atuação</label>
+              <input type="text" id="setor-empresa" placeholder="Ex: Tecnologia, Finanças, Saúde..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista de vagas -->
+        <div id="lista-vagas"></div>
+
+        <button class="btn-adicionar" onclick="adicionarVaga()">
+          <span class="btn-adicionar__icone">+</span>
+          Adicionar vaga
+        </button>
+
+        <div class="step-acoes">
+          <button class="btn btn--ghost" onclick="limparTudo()">Limpar tudo</button>
+          <button class="btn btn--primary" onclick="gerarRequisitos()">
+            Gerar Requisitos para todas as vagas →
+          </button>
+        </div>
+      </section>
+
+      <!-- ======== PASSO 2: REQUISITOS TÉCNICOS ======== -->
+      <section class="step-card" id="passo-2" style="display:none;">
+        <div class="step-card__header">
+          <div class="step-num">2</div>
+          <div>
+            <h2 class="step-card__titulo">Requisitos Técnicos Gerados</h2>
+            <p class="step-card__desc">
+              Revise os requisitos de cada vaga. Copie para compartilhar ou avance para enviar ao Agente Gems.
+            </p>
+          </div>
+        </div>
+        <div id="lista-prompts"></div>
+        <div class="step-acoes">
+          <button class="btn btn--ghost" onclick="voltarPasso1()">← Editar vagas</button>
+          <button class="btn btn--primary" onclick="irParaPasso3()">
+            Iniciar Processo Seletivo com Gems →
+          </button>
+        </div>
+      </section>
+
+      <!-- ======== PASSO 3: PROCESSO SELETIVO COM GEMS ======== -->
+      <section class="step-card" id="passo-3" style="display:none;">
+        <div class="step-card__header">
+          <div class="step-num">3</div>
+          <div>
+            <h2 class="step-card__titulo">Processo Seletivo com Gemini Gems</h2>
+            <p class="step-card__desc">
+              Selecione a vaga e envie os requisitos técnicos ao seu Agente Gems.
+              O agente solicitará os currículos diretamente no chat para iniciar a triagem inteligente.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card: Prompt do Agente Gems -->
+        <div class="gems-info-card" id="gems-info-card">
+          <div class="gems-info-card__header" onclick="toggleGemsPrompt()">
+            <div class="gems-info-card__titulo">
+              <span class="gems-icon">💎</span>
+              <span>Ainda não tem um Agente Gems? Clique aqui para ver o prompt de criação</span>
+            </div>
+            <span class="gems-info-card__toggle" id="gems-toggle-label">▼ Expandir</span>
+          </div>
+          <div class="gems-info-card__corpo" id="gems-prompt-corpo" style="display:none;">
+            <div class="gems-instrucoes-passo">
+              <span class="gems-passo-num">1</span>
+              Acesse
+              <a href="https://gemini.google.com/gems/create" target="_blank" class="gems-link">gemini.google.com/gems/create</a>
+            </div>
+            <div class="gems-instrucoes-passo">
+              <span class="gems-passo-num">2</span>
+              Dê um nome ao Agente (ex: "Recrutador Tech-ZL") e cole o prompt abaixo no campo de instruções
+            </div>
+            <div class="gems-instrucoes-passo">
+              <span class="gems-passo-num">3</span>
+              Salve o Gem e volte aqui para gerar a mensagem com os requisitos da vaga
+            </div>
+            <div class="prompt-card" style="margin-top:16px;">
+              <div class="prompt-card__topo">
+                <span class="prompt-card__titulo">📋 Prompt do Agente Recrutador Gems</span>
+                <div class="prompt-card__acoes">
+                  <button class="btn-copiar" onclick="copiarPrompt(this, 'gems-agent-prompt')">📋 Copiar prompt</button>
+                </div>
+              </div>
+              <textarea
+                id="gems-agent-prompt"
+                class="prompt-card__textarea"
+                rows="16"
+                spellcheck="false"
+                readonly
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seleção de vaga -->
+        <div class="campo">
+          <label for="select-vaga-analise">Vaga para o processo seletivo <span class="obrig">*</span></label>
+          <select id="select-vaga-analise" onchange="mostrarRequisitosSelecionados()">
+            <option value="">Selecione uma vaga...</option>
+          </select>
+        </div>
+
+        <!-- Requisitos da vaga selecionada (preview) -->
+        <div id="bloco-requisitos-preview" style="display:none;">
+          <div class="campo">
+            <label>Requisitos técnicos da vaga selecionada <small>(gerados no Passo 2)</small></label>
+            <textarea id="requisitos-preview" class="prompt-card__textarea" rows="6" readonly></textarea>
+          </div>
+        </div>
+
+        <div class="step-acoes">
+          <button class="btn btn--ghost" onclick="voltarPasso2()">← Ver requisitos</button>
+          <button class="btn btn--primary btn--lg" id="btn-analisar" onclick="prepararParaGemini()">
+            📋 Enviar Requisitos para o Gems →
+          </button>
+        </div>
+
+        <!-- RESULTADO: Mensagem pronta para o Gems -->
+        <div id="resultado-analise" class="resultado-analise"></div>
+      </section>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+      <p>
+        Desenvolvido por <strong><a href="https://github.com/juniordemoura" target="_blank">Mauricio Junior</a></strong> ·
+        Processo Seletivo com IA · 2026
+      </p>
+      <p class="footer__sub">HTML · CSS · JavaScript · Gemini Gems · ADS 2026</p>
+    </footer>
+
+    <script src="empresa.js"></script>
+  </body>
+</html>
